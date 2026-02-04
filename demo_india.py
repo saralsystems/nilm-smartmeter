@@ -1,7 +1,15 @@
 """Demo: India-specific appliance signatures."""
 
 import sys
-sys.path.insert(0, "/home/claude/appliance_sig_gen")
+from pathlib import Path
+
+# Add project root to path for imports
+project_root = Path(__file__).parent.resolve()
+sys.path.insert(0, str(project_root))
+
+# Output directory for figures
+figures_dir = project_root / "figures"
+figures_dir.mkdir(exist_ok=True)
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -65,8 +73,8 @@ for ax, speed_key, label in zip(axes,
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("/home/claude/india_fig1_triac_speeds.png", dpi=150, bbox_inches="tight")
-print("\nSaved india_fig1_triac_speeds.png")
+plt.savefig(figures_dir / "india_fig1_triac_speeds.png", dpi=150, bbox_inches="tight")
+print(f"\nSaved {figures_dir / 'india_fig1_triac_speeds.png'}")
 
 # ===== FIGURE 2: High-power India appliances - power profiles =====
 fig2, axes2 = plt.subplots(2, 3, figsize=(18, 10))
@@ -92,8 +100,8 @@ for ax, (key, label) in zip(axes2.flat, profile_appliances):
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("/home/claude/india_fig2_power_profiles.png", dpi=150, bbox_inches="tight")
-print("Saved india_fig2_power_profiles.png")
+plt.savefig(figures_dir / "india_fig2_power_profiles.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'india_fig2_power_profiles.png'}")
 
 # ===== FIGURE 3: V-I trajectories for India appliances =====
 fig3, axes3 = plt.subplots(2, 4, figsize=(20, 10))
@@ -133,8 +141,8 @@ for ax, (key, label) in zip(axes3.flat, vi_appliances):
     ax.axvline(x=0, color="gray", linewidth=0.5)
 
 plt.tight_layout()
-plt.savefig("/home/claude/india_fig3_vi_trajectories.png", dpi=150, bbox_inches="tight")
-print("Saved india_fig3_vi_trajectories.png")
+plt.savefig(figures_dir / "india_fig3_vi_trajectories.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'india_fig3_vi_trajectories.png'}")
 
 # ===== FIGURE 4: Harmonic comparison -- triac vs BLDC vs tube light =====
 fig4, axes4 = plt.subplots(1, 4, figsize=(20, 5))
@@ -161,8 +169,8 @@ for ax, (key, label) in zip(axes4, harm_appliances):
     ax.grid(True, alpha=0.3, axis="y")
 
 plt.tight_layout()
-plt.savefig("/home/claude/india_fig4_harmonics.png", dpi=150, bbox_inches="tight")
-print("Saved india_fig4_harmonics.png")
+plt.savefig(figures_dir / "india_fig4_harmonics.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'india_fig4_harmonics.png'}")
 
 # ===== FIGURE 5: Geyser thermal cycling comparison =====
 fig5, axes5 = plt.subplots(1, 3, figsize=(18, 5))
@@ -181,8 +189,8 @@ for ax, (key, label) in zip(axes5, [
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("/home/claude/india_fig5_geyser_thermal.png", dpi=150, bbox_inches="tight")
-print("Saved india_fig5_geyser_thermal.png")
+plt.savefig(figures_dir / "india_fig5_geyser_thermal.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'india_fig5_geyser_thermal.png'}")
 
 # ===== Summary table =====
 print("\n" + "=" * 95)

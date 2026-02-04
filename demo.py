@@ -1,7 +1,15 @@
 """Demo: generate and visualize synthetic appliance signatures."""
 
 import sys
-sys.path.insert(0, "/home/claude/appliance_sig_gen")
+from pathlib import Path
+
+# Add project root to path for imports
+project_root = Path(__file__).parent.resolve()
+sys.path.insert(0, str(project_root))
+
+# Output directory for figures
+figures_dir = project_root / "figures"
+figures_dir.mkdir(exist_ok=True)
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -53,8 +61,8 @@ for ax, (label, sig) in zip(axes.flat, demos.items()):
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("/home/claude/fig1_waveforms.png", dpi=150, bbox_inches="tight")
-print("Saved fig1_waveforms.png")
+plt.savefig(figures_dir / "fig1_waveforms.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'fig1_waveforms.png'}")
 
 # ===== FIGURE 2: V-I trajectories (Lissajous) =====
 fig2, axes2 = plt.subplots(2, 3, figsize=(16, 10))
@@ -93,8 +101,8 @@ for ax, (label, sig) in zip(axes2.flat, demos.items()):
     ax.axvline(x=0, color="gray", linewidth=0.5)
 
 plt.tight_layout()
-plt.savefig("/home/claude/fig2_vi_trajectory.png", dpi=150, bbox_inches="tight")
-print("Saved fig2_vi_trajectory.png")
+plt.savefig(figures_dir / "fig2_vi_trajectory.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'fig2_vi_trajectory.png'}")
 
 # ===== FIGURE 3: Harmonic spectrum =====
 fig3, axes3 = plt.subplots(2, 3, figsize=(16, 10))
@@ -114,8 +122,8 @@ for ax, (label, sig) in zip(axes3.flat, demos.items()):
     ax.grid(True, alpha=0.3, axis="y")
 
 plt.tight_layout()
-plt.savefig("/home/claude/fig3_harmonics.png", dpi=150, bbox_inches="tight")
-print("Saved fig3_harmonics.png")
+plt.savefig(figures_dir / "fig3_harmonics.png", dpi=150, bbox_inches="tight")
+print(f"Saved {figures_dir / 'fig3_harmonics.png'}")
 
 # ===== Print summary table =====
 print("\n" + "=" * 80)
